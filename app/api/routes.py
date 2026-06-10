@@ -38,11 +38,13 @@ def create_app():
                 year = today.year
                 month = today.month - 1
 
+        dedup_count = policy_repository.deduplicate()
+
         calculator = MonthlyCalculator(year, month)
         results = calculator.calculate_all()
         summary = calculator.get_summary()
 
-        statement_service.save_batch(results)
+        save_result = statement_service.save_batch(results)
 
         audit_log.save_to_file(year, month)
 
@@ -50,6 +52,13 @@ def create_app():
             'status': 'success',
             'summary': summary,
             'results_count': len(results),
+            'deduplicated_policies': dedup_count,
+            'pdf_generation': {
+                'total': save_result['total'],
+                'success': save_result['pdf_success'],
+                'failed': save_result['pdf_failed'],
+                'failed_agents': save_result['failed_agents'],
+            },
         })
 
     @app.route('/agents', methods=['GET'])
@@ -105,12 +114,15 @@ def create_app():
         if not pdf_path or not os.path.exists(pdf_path):
             return jsonify({'error': 'PDF不存在'}), 404
 
-        return send_file(
-            pdf_path,
-            mimetype='application/pdf',
-            as_attachment=True,
-            download_name=f'佣金对账单_{agent_id}_{year:04d}{month:02d}.pdf'
-        )
+        try:
+            return send_file(
+                pdf_path,
+                mimetype='application/pdf',
+                as_attachment=True,
+                download_name=f'commission_statement_{agent_id}_{year:04d}{month:02d}.pdf'
+            )
+        except Exception as e:
+            return jsonify({'error': f'PDF下载失败: {str(e)}'}), 500
 
     @app.route('/agents/<agent_id>/history', methods=['GET'])
     def get_history(agent_id):
@@ -244,22 +256,38 @@ def create_app():
             return jsonify({'error': '代理人邮箱不存在'}), 400
 
         pdf_path = statement_service.get_statement_pdf_path(agent_id, year, month)
-        if not pdf_path:
-            return jsonify({'error': 'PDF不存在'}), 404
+        if not pdf_path or not os.path.exists(pdf_path):
+            return jsonify({'error': 'PDF文件不存在'}), 404
 
-        success = email_service.send_statement_email(
-            agent.email,
-            agent.name,
-            year,
-            month,
-            stmt,
-            pdf_path,
-        )
+        try:
+            success = email_service.send_statement_email(
+                agent.email,
+                agent.name,
+                year,
+                month,
+                stmt,
+                pdf_path,
+            )
+        except Exception as e:
+            return jsonify({
+                'success': False,
+                'error': f'邮件发送异常: {str(e)}',
+                'agent_id': agent_id,
+                'email': agent.email,
+            }), 500
+
+        if not success:
+            return jsonify({
+                'success': False,
+                'error': '邮件发送失败',
+                'agent_id': agent_id,
+                'email': agent.email,
+            }), 500
 
         return jsonify({
-            'success': success,
+            'success': True,
             'agent_id': agent_id,
             'email': agent.email,
-        })
+        }), 200
 
     return app

@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "timestamp": "2026-06-11T01:25:59.766664",
+    "type": "level_change",
+    "agent_id": "AGT0004",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-11T01:25:59.779512",
+    "type": "level_change",
+    "agent_id": "AGT0034",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "probation",
+    "new_level": "formal"
+  },
+  {
+    "timestamp": "2026-06-11T01:26:25.464894",
+    "type": "level_change",
+    "agent_id": "AGT0013",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "probation",
+    "new_level": "formal"
+  },
+  {
+    "timestamp": "2026-06-11T01:26:25.469248",
+    "type": "level_change",
+    "agent_id": "AGT0027",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-11T01:26:25.469756",
+    "type": "level_change",
+    "agent_id": "AGT0041",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-11T01:26:25.470837",
+    "type": "level_change",
+    "agent_id": "AGT0044",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-11T01:28:18.720952",
+    "type": "level_change",
+    "agent_id": "AGT0004",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "senior",
+    "new_level": "supervisor"
+  },
+  {
+    "timestamp": "2026-06-11T01:28:18.720952",
+    "type": "level_change",
+    "agent_id": "AGT0005",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-11T01:28:18.726858",
+    "type": "level_change",
+    "agent_id": "AGT0034",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  }
+]

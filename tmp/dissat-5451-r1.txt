@@ -1,4 +1,5 @@
 产物不满意：
-1. /agents/<id>/statement/pdf 直接 500：save_statement 把 PDF 写到 项目根的 statements/2026_05/statement_AGT0001.pdf 没问题，但 send_file 用相对路径，Flask 实际去找 app/api/statements/... 直接 FileNotFoundError，文件确实生成了（80+KB）但接口端调不出来，对账单下载链路整条断掉。
-2. policy.deduplicate() 是死代码：每次 init_sample_data() 都 agent_repository._agents.clear() + policy_repository._policies.clear() 再 add，库里根本不会有重复保单；deduplicate 永远返 0，跟 PROMPT 要求的"重提交要去重"没真正落地——线上真要重提交数据会双发 FYC。
-3. send-email 接口返 success=false 不报错：本地没 SMTP server 时静默 catch 异常返 200，监控侧完全感知不到失败，月度发完 50 封以为都成了实际一封都没发出去。
+1. /agents/<id>/statement/pdf 返 500：PDF 已写到项目根 statements/，send_file 用相对路径 cwd 解析成 app/api/statements/，FileNotFoundError，对账单下载整条断掉。
+2. policy.deduplicate() 是死代码：init_sample_data 每次 _agents.clear() 后 add，库里永远没重复保单，dedup 永远返 0。线上真要重提交销售数据会双发 FYC。
+3. send-email 接口返 success=false 但 HTTP 200：smtplib 连 localhost:25 失败时静默 catch 返 True，月底 50 封监控以为都成了实际一封没发出去。
+4. agent 状态进程内丢失：每个 sample_data 启动都清空 repo，多 worker 部署或重启后算出来的对账单 ID 错乱——线上场景基本不可用。

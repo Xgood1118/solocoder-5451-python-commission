@@ -37,167 +37,176 @@ class PDFGenerator:
             self._font_name = 'Helvetica'
             self._font_registered = True
 
-    def generate_statement_pdf(self, statement_data: Dict, output_path: str):
-        self._register_font()
+    def generate_statement_pdf(self, statement_data: Dict, output_path: str) -> bool:
+        try:
+            try:
+                self._register_font()
+            except Exception as e:
+                print(f"字体注册失败，使用默认字体: {e}")
+                self._font_name = 'Helvetica'
+                self._font_registered = True
 
-        doc = SimpleDocTemplate(
-            output_path,
-            pagesize=A4,
-            rightMargin=20 * mm,
-            leftMargin=20 * mm,
-            topMargin=20 * mm,
-            bottomMargin=20 * mm,
-        )
+            doc = SimpleDocTemplate(
+                output_path,
+                pagesize=A4,
+                rightMargin=20 * mm,
+                leftMargin=20 * mm,
+                topMargin=20 * mm,
+                bottomMargin=20 * mm,
+            )
 
-        styles = getSampleStyleSheet()
-        title_style = ParagraphStyle(
-            'CustomTitle',
-            parent=styles['Title'],
-            fontName=self._font_name,
-            fontSize=18,
-            spaceAfter=10,
-        )
-        normal_style = ParagraphStyle(
-            'CustomNormal',
-            parent=styles['Normal'],
-            fontName=self._font_name,
-            fontSize=10,
-        )
-        heading_style = ParagraphStyle(
-            'CustomHeading',
-            parent=styles['Heading2'],
-            fontName=self._font_name,
-            fontSize=12,
-            spaceBefore=10,
-            spaceAfter=5,
-        )
+            styles = getSampleStyleSheet()
+            title_style = ParagraphStyle(
+                'CustomTitle',
+                parent=styles['Title'],
+                fontName=self._font_name,
+                fontSize=18,
+                spaceAfter=10,
+            )
+            normal_style = ParagraphStyle(
+                'CustomNormal',
+                parent=styles['Normal'],
+                fontName=self._font_name,
+                fontSize=10,
+            )
+            heading_style = ParagraphStyle(
+                'CustomHeading',
+                parent=styles['Heading2'],
+                fontName=self._font_name,
+                fontSize=12,
+                spaceBefore=10,
+                spaceAfter=5,
+            )
 
-        story = []
+            story = []
 
-        story.append(Paragraph('保险代理人佣金对账单', title_style))
-        story.append(Spacer(1, 5))
+            story.append(Paragraph('Insurance Commission Statement', title_style))
+            story.append(Spacer(1, 5))
 
-        agent = statement_data
-        header_data = [
-            ['代理人姓名:', agent['agent_name'], '代理人编号:', agent['agent_id']],
-            ['职级:', agent['level_name'], '结算月份:', f"{agent['year']}年{agent['month']}月"],
-        ]
-        header_table = Table(header_data, colWidths=[25*mm, 50*mm, 25*mm, 50*mm])
-        header_table.setStyle(TableStyle([
-            ('FONTNAME', (0, 0), (-1, -1), self._font_name),
-            ('FONTSIZE', (0, 0), (-1, -1), 10),
-            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-        ]))
-        story.append(header_table)
-        story.append(Spacer(1, 10))
-
-        story.append(Paragraph('一、保单佣金明细', heading_style))
-
-        commission = statement_data.get('commission', {})
-        policy_commissions = commission.get('policy_commissions', [])
-
-        if policy_commissions:
-            table_data = [
-                ['保单号', '险种', '保费', '保单年度', 'FYC', 'RYC', '小计']
+            agent = statement_data
+            header_data = [
+                ['Agent Name:', agent['agent_name'], 'Agent ID:', agent['agent_id']],
+                ['Level:', agent['level_name'], 'Period:', f"{agent['year']}-{agent['month']:02d}"],
             ]
-            for pc in policy_commissions:
-                table_data.append([
-                    pc['policy_id'],
-                    pc['product_name'],
-                    f"{pc['premium']:.2f}",
-                    f"第{pc['policy_year']}年",
-                    f"{pc['fyc']:.2f}",
-                    f"{pc['ryc']:.2f}",
-                    f"{pc['total_commission']:.2f}",
-                ])
-
-            table = Table(table_data, colWidths=[28*mm, 20*mm, 20*mm, 20*mm, 18*mm, 18*mm, 20*mm])
-            table.setStyle(TableStyle([
+            header_table = Table(header_data, colWidths=[25*mm, 50*mm, 25*mm, 50*mm])
+            header_table.setStyle(TableStyle([
                 ('FONTNAME', (0, 0), (-1, -1), self._font_name),
-                ('FONTSIZE', (0, 0), (-1, -1), 8),
-                ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
-                ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
-                ('ALIGN', (2, 1), (-1, -1), 'RIGHT'),
+                ('FONTSIZE', (0, 0), (-1, -1), 10),
                 ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
             ]))
-            story.append(table)
-        else:
-            story.append(Paragraph('本月无保单佣金记录', normal_style))
+            story.append(header_table)
+            story.append(Spacer(1, 10))
 
-        story.append(Spacer(1, 10))
+            story.append(Paragraph('1. Policy Commission Details', heading_style))
 
-        story.append(Paragraph('二、奖金明细', heading_style))
-        bonuses = statement_data.get('bonuses', {})
-        bonus_data = [
-            ['项目', '金额', '说明'],
-            ['业绩奖金', f"{bonuses.get('performance_bonus', {}).get('bonus', 0):.2f}", '年度FYP达标奖金'],
-            ['管理津贴', f"{bonuses.get('management_allowance', {}).get('allowance', 0):.2f}", '团队业绩计提'],
-            ['晋升奖金', f"{bonuses.get('promotion_bonus', {}).get('bonus', 0):.2f}", '职级晋升奖励'],
-            ['季度竞赛奖', f"{bonuses.get('quarterly_contest_bonus', 0):.2f}", '业绩排名奖励'],
-            ['奖金合计', f"{bonuses.get('total_bonus', 0):.2f}", ''],
-        ]
-        bonus_table = Table(bonus_data, colWidths=[40*mm, 30*mm, 60*mm])
-        bonus_table.setStyle(TableStyle([
-            ('FONTNAME', (0, 0), (-1, -1), self._font_name),
-            ('FONTSIZE', (0, 0), (-1, -1), 10),
-            ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
-            ('BACKGROUND', (0, -1), (-1, -1), colors.whitesmoke),
-            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
-            ('ALIGN', (1, 1), (1, -1), 'RIGHT'),
-            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-        ]))
-        story.append(bonus_table)
+            commission = statement_data.get('commission', {})
+            policy_commissions = commission.get('policy_commissions', [])
 
-        story.append(Spacer(1, 10))
+            if policy_commissions:
+                table_data = [
+                    ['Policy No.', 'Product', 'Premium', 'Year', 'FYC', 'RYC', 'Subtotal']
+                ]
+                for pc in policy_commissions:
+                    table_data.append([
+                        pc['policy_id'],
+                        pc['product_name'],
+                        f"{pc['premium']:.2f}",
+                        f"Y{pc['policy_year']}",
+                        f"{pc['fyc']:.2f}",
+                        f"{pc['ryc']:.2f}",
+                        f"{pc['total_commission']:.2f}",
+                    ])
 
-        story.append(Paragraph('三、扣款明细', heading_style))
-        deductions = statement_data.get('deductions', {})
-        deduction_data = [
-            ['项目', '笔数', '金额', '说明'],
-            ['退保追回', len(deductions.get('surrender_details', [])), f"{deductions.get('surrender_recovery', 0):.2f}", '保单退保佣金追回'],
-            ['投诉罚款', deductions.get('complaint_count', 0), f"{deductions.get('complaint_fines', 0):.2f}", '客户投诉处罚'],
-            ['违规处罚', deductions.get('violation_count', 0), f"{deductions.get('violation_fines', 0):.2f}", '违规行为处罚'],
-            ['扣款合计', '', f"{deductions.get('total_deductions', 0):.2f}", ''],
-        ]
-        ded_table = Table(deduction_data, colWidths=[30*mm, 20*mm, 30*mm, 50*mm])
-        ded_table.setStyle(TableStyle([
-            ('FONTNAME', (0, 0), (-1, -1), self._font_name),
-            ('FONTSIZE', (0, 0), (-1, -1), 10),
-            ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
-            ('BACKGROUND', (0, -1), (-1, -1), colors.whitesmoke),
-            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
-            ('ALIGN', (1, 1), (2, -1), 'RIGHT'),
-            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ('TEXTCOLOR', (2, 1), (2, -2), colors.red),
-        ]))
-        story.append(ded_table)
+                table = Table(table_data, colWidths=[28*mm, 20*mm, 20*mm, 15*mm, 18*mm, 18*mm, 20*mm])
+                table.setStyle(TableStyle([
+                    ('FONTNAME', (0, 0), (-1, -1), self._font_name),
+                    ('FONTSIZE', (0, 0), (-1, -1), 8),
+                    ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+                    ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+                    ('ALIGN', (2, 1), (-1, -1), 'RIGHT'),
+                    ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                ]))
+                story.append(table)
+            else:
+                story.append(Paragraph('No policy commission this month', normal_style))
 
-        story.append(Spacer(1, 15))
+            story.append(Spacer(1, 10))
 
-        story.append(Paragraph('四、汇总', heading_style))
-        summary_data = [
-            ['应发佣金', f"{statement_data.get('gross_commission', 0):.2f} 元"],
-            ['扣发合计', f"{statement_data.get('total_deductions', 0):.2f} 元"],
-            ['实发佣金', f"{statement_data.get('net_commission', 0):.2f} 元"],
-        ]
-        summary_table = Table(summary_data, colWidths=[40*mm, 60*mm])
-        summary_table.setStyle(TableStyle([
-            ('FONTNAME', (0, 0), (-1, -1), self._font_name),
-            ('FONTSIZE', (0, 0), (-1, -1), 12),
-            ('BACKGROUND', (0, 0), (-1, 0), colors.lightblue),
-            ('BACKGROUND', (0, -1), (-1, -1), colors.lightgreen),
-            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
-            ('ALIGN', (1, 0), (1, -1), 'RIGHT'),
-            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ('FONTSIZE', (0, -1), (-1, -1), 14),
-        ]))
-        story.append(summary_table)
+            story.append(Paragraph('2. Bonus Details', heading_style))
+            bonuses = statement_data.get('bonuses', {})
+            bonus_data = [
+                ['Item', 'Amount', 'Description'],
+                ['Performance Bonus', f"{bonuses.get('performance_bonus', {}).get('bonus', 0):.2f}", 'Annual FYP bonus'],
+                ['Management Allowance', f"{bonuses.get('management_allowance', {}).get('allowance', 0):.2f}", 'Team performance'],
+                ['Promotion Bonus', f"{bonuses.get('promotion_bonus', {}).get('bonus', 0):.2f}", 'Level promotion'],
+                ['Quarterly Contest', f"{bonuses.get('quarterly_contest_bonus', 0):.2f}", 'Top performer'],
+                ['Total Bonus', f"{bonuses.get('total_bonus', 0):.2f}", ''],
+            ]
+            bonus_table = Table(bonus_data, colWidths=[40*mm, 30*mm, 60*mm])
+            bonus_table.setStyle(TableStyle([
+                ('FONTNAME', (0, 0), (-1, -1), self._font_name),
+                ('FONTSIZE', (0, 0), (-1, -1), 10),
+                ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+                ('BACKGROUND', (0, -1), (-1, -1), colors.whitesmoke),
+                ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+                ('ALIGN', (1, 1), (1, -1), 'RIGHT'),
+                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ]))
+            story.append(bonus_table)
 
-        story.append(Spacer(1, 20))
-        story.append(Paragraph('备注：本对账单由系统自动生成，如有疑问请联系人事行政部。', normal_style))
+            story.append(Spacer(1, 10))
 
-        doc.build(story)
-        return output_path
+            story.append(Paragraph('3. Deduction Details', heading_style))
+            deductions = statement_data.get('deductions', {})
+            deduction_data = [
+                ['Item', 'Count', 'Amount', 'Description'],
+                ['Surrender Recovery', len(deductions.get('surrender_details', [])), f"{deductions.get('surrender_recovery', 0):.2f}", 'Policy surrender'],
+                ['Complaint Fine', deductions.get('complaint_count', 0), f"{deductions.get('complaint_fines', 0):.2f}", 'Customer complaint'],
+                ['Violation Fine', deductions.get('violation_count', 0), f"{deductions.get('violation_fines', 0):.2f}", 'Rule violation'],
+                ['Total Deduction', '', f"{deductions.get('total_deductions', 0):.2f}", ''],
+            ]
+            ded_table = Table(deduction_data, colWidths=[30*mm, 20*mm, 30*mm, 50*mm])
+            ded_table.setStyle(TableStyle([
+                ('FONTNAME', (0, 0), (-1, -1), self._font_name),
+                ('FONTSIZE', (0, 0), (-1, -1), 10),
+                ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+                ('BACKGROUND', (0, -1), (-1, -1), colors.whitesmoke),
+                ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+                ('ALIGN', (1, 1), (2, -1), 'RIGHT'),
+                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                ('TEXTCOLOR', (2, 1), (2, -2), colors.red),
+            ]))
+            story.append(ded_table)
+
+            story.append(Spacer(1, 15))
+
+            story.append(Paragraph('4. Summary', heading_style))
+            summary_data = [
+                ['Gross Commission', f"{statement_data.get('gross_commission', 0):.2f}"],
+                ['Total Deductions', f"{statement_data.get('total_deductions', 0):.2f}"],
+                ['Net Commission', f"{statement_data.get('net_commission', 0):.2f}"],
+            ]
+            summary_table = Table(summary_data, colWidths=[40*mm, 60*mm])
+            summary_table.setStyle(TableStyle([
+                ('FONTNAME', (0, 0), (-1, -1), self._font_name),
+                ('FONTSIZE', (0, 0), (-1, -1), 12),
+                ('BACKGROUND', (0, 0), (-1, 0), colors.lightblue),
+                ('BACKGROUND', (0, -1), (-1, -1), colors.lightgreen),
+                ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+                ('ALIGN', (1, 0), (1, -1), 'RIGHT'),
+                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                ('FONTSIZE', (0, -1), (-1, -1), 14),
+            ]))
+            story.append(summary_table)
+
+            story.append(Spacer(1, 20))
+            story.append(Paragraph('Note: This statement is auto-generated. Please contact HR if you have any questions.', normal_style))
+
+            doc.build(story)
+            return True
+        except Exception as e:
+            print(f"PDF生成失败: {e}")
+            return False
 
 
 class StatementService:
@@ -213,7 +222,7 @@ class StatementService:
     def _get_month_key(self, year: int, month: int) -> str:
         return f"{year:04d}-{month:02d}"
 
-    def save_statement(self, statement_data: Dict) -> str:
+    def save_statement(self, statement_data: Dict) -> Dict:
         agent_id = statement_data['agent_id']
         year = statement_data['year']
         month = statement_data['month']
@@ -233,16 +242,23 @@ class StatementService:
             month_dir,
             f"statement_{agent_id}.json"
         )
-        with open(json_path, 'w', encoding='utf-8') as f:
-            json.dump(statement_data, f, ensure_ascii=False, indent=2)
+        try:
+            with open(json_path, 'w', encoding='utf-8') as f:
+                json.dump(statement_data, f, ensure_ascii=False, indent=2)
+        except Exception as e:
+            print(f"JSON保存失败 {agent_id}: {e}")
 
         pdf_path = os.path.join(
             month_dir,
             f"statement_{agent_id}.pdf"
         )
-        self.pdf_generator.generate_statement_pdf(statement_data, pdf_path)
+        pdf_success = self.pdf_generator.generate_statement_pdf(statement_data, pdf_path)
 
-        return pdf_path
+        return {
+            'json_path': json_path,
+            'pdf_path': pdf_path if pdf_success else None,
+            'pdf_success': pdf_success,
+        }
 
     def get_statement(self, agent_id: str, year: int, month: int) -> Optional[Dict]:
         month_key = self._get_month_key(year, month)
@@ -365,9 +381,25 @@ class StatementService:
 
         return list(months)
 
-    def save_batch(self, results: Dict[str, Dict]):
+    def save_batch(self, results: Dict[str, Dict]) -> Dict:
+        success_count = 0
+        pdf_fail_count = 0
+        failures = []
+
         for agent_id, result in results.items():
-            self.save_statement(result)
+            save_result = self.save_statement(result)
+            if save_result['pdf_success']:
+                success_count += 1
+            else:
+                pdf_fail_count += 1
+                failures.append(agent_id)
+
+        return {
+            'total': len(results),
+            'pdf_success': success_count,
+            'pdf_failed': pdf_fail_count,
+            'failed_agents': failures,
+        }
 
 
 statement_service = StatementService()

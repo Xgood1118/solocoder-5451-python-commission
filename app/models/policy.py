@@ -100,9 +100,27 @@ class Policy:
 class PolicyRepository:
     def __init__(self):
         self._policies: Dict[str, Policy] = {}
+        self._business_keys: set = set()
 
-    def add(self, policy: Policy):
+    def _get_business_key(self, policy: Policy) -> tuple:
+        return (
+            policy.agent_id,
+            policy.product_type,
+            policy.effective_date.isoformat(),
+            policy.premium,
+        )
+
+    def add(self, policy: Policy) -> bool:
+        business_key = self._get_business_key(policy)
+        if business_key in self._business_keys:
+            return False
+
+        if policy.policy_id in self._policies:
+            return False
+
         self._policies[policy.policy_id] = policy
+        self._business_keys.add(business_key)
+        return True
 
     def get(self, policy_id: str) -> Optional[Policy]:
         return self._policies.get(policy_id)

@@ -1,183 +1,65 @@
 {
   "agent_id": "AGT0018",
-  "agent_name": "何明",
-  "level": "senior",
-  "level_name": "资深",
+  "agent_name": "黄芳",
+  "level": "supervisor",
+  "level_name": "主管",
   "year": 2026,
   "month": 5,
   "commission": {
     "agent_id": "AGT0018",
-    "agent_name": "何明",
-    "level": "senior",
-    "level_name": "资深",
+    "agent_name": "黄芳",
+    "level": "supervisor",
+    "level_name": "主管",
     "policy_commissions": [
       {
-        "policy_id": "POL000295",
+        "policy_id": "POL000268",
+        "product_name": "颐养天年年金",
+        "product_type": "annuity",
+        "premium": 10000,
+        "fyc": 0.0,
+        "ryc": 0.0,
+        "policy_year": 1,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 1,
+          "reason": "FYC已发放"
+        },
+        "ryc_detail": {
+          "ryc": 0.0,
+          "policy_year": 1,
+          "reason": "首年无续期佣金"
+        },
+        "total_commission": 0.0
+      },
+      {
+        "policy_id": "POL000269",
+        "product_name": "守护健康险",
+        "product_type": "health",
+        "premium": 3000,
+        "fyc": 0.0,
+        "ryc": 180.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 180.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 3000,
+          "policy_year": 4
+        },
+        "total_commission": 180.0
+      },
+      {
+        "policy_id": "POL000270",
         "product_name": "守护健康险",
         "product_type": "health",
         "premium": 8000,
-        "fyc": 2760.0,
-        "ryc": 0.0,
-        "policy_year": 1,
-        "fyc_detail": {
-          "fyc": 2760.0,
-          "base_rate": 0.3,
-          "level_multiplier": 1.15,
-          "premium": 8000,
-          "policy_year": 1,
-          "product_type": "health",
-          "product_name": "健康险"
-        },
-        "ryc_detail": {
-          "ryc": 0.0,
-          "policy_year": 1,
-          "reason": "首年无续期佣金"
-        },
-        "total_commission": 2760.0
-      },
-      {
-        "policy_id": "POL000296",
-        "product_name": "金色年华年金险",
-        "product_type": "annuity",
-        "premium": 50000,
         "fyc": 0.0,
-        "ryc": 2750.0,
-        "policy_year": 5,
-        "fyc_detail": {
-          "fyc": 0.0,
-          "policy_year": 5,
-          "reason": "非首年保单"
-        },
-        "ryc_detail": {
-          "ryc": 2750.0,
-          "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 50000,
-          "policy_year": 5
-        },
-        "total_commission": 2750.0
-      },
-      {
-        "policy_id": "POL000297",
-        "product_name": "畅行无忧险",
-        "product_type": "accident",
-        "premium": 1000,
-        "fyc": 230.0,
-        "ryc": 0.0,
-        "policy_year": 1,
-        "fyc_detail": {
-          "fyc": 230.0,
-          "base_rate": 0.2,
-          "level_multiplier": 1.15,
-          "premium": 1000,
-          "policy_year": 1,
-          "product_type": "accident",
-          "product_name": "意外险"
-        },
-        "ryc_detail": {
-          "ryc": 0.0,
-          "policy_year": 1,
-          "reason": "首年无续期佣金"
-        },
-        "total_commission": 230.0
-      },
-      {
-        "policy_id": "POL000298",
-        "product_name": "锦绣前程教育金",
-        "product_type": "annuity",
-        "premium": 30000,
-        "fyc": 12075.0,
-        "ryc": 0.0,
-        "policy_year": 1,
-        "fyc_detail": {
-          "fyc": 12075.0,
-          "base_rate": 0.35,
-          "level_multiplier": 1.15,
-          "premium": 30000,
-          "policy_year": 1,
-          "product_type": "annuity",
-          "product_name": "年金险"
-        },
-        "ryc_detail": {
-          "ryc": 0.0,
-          "policy_year": 1,
-          "reason": "首年无续期佣金"
-        },
-        "total_commission": 12075.0
-      },
-      {
-        "policy_id": "POL000299",
-        "product_name": "全年综合意外险",
-        "product_type": "accident",
-        "premium": 200,
-        "fyc": 0.0,
-        "ryc": 11.0,
-        "policy_year": 5,
-        "fyc_detail": {
-          "fyc": 0.0,
-          "policy_year": 5,
-          "reason": "非首年保单"
-        },
-        "ryc_detail": {
-          "ryc": 11.0,
-          "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 200,
-          "policy_year": 5
-        },
-        "total_commission": 11.0
-      },
-      {
-        "policy_id": "POL000300",
-        "product_name": "畅行无忧险",
-        "product_type": "accident",
-        "premium": 200,
-        "fyc": 0.0,
-        "ryc": 17.6,
-        "policy_year": 2,
-        "fyc_detail": {
-          "fyc": 0.0,
-          "policy_year": 2,
-          "reason": "非首年保单"
-        },
-        "ryc_detail": {
-          "ryc": 17.6,
-          "base_rate": 0.08,
-          "level_multiplier": 1.1,
-          "premium": 200,
-          "policy_year": 2
-        },
-        "total_commission": 17.6
-      },
-      {
-        "policy_id": "POL000301",
-        "product_name": "安心百万医疗险",
-        "product_type": "health",
-        "premium": 5000,
-        "fyc": 0.0,
-        "ryc": 440.0,
-        "policy_year": 2,
-        "fyc_detail": {
-          "fyc": 0.0,
-          "policy_year": 2,
-          "reason": "非首年保单"
-        },
-        "ryc_detail": {
-          "ryc": 440.0,
-          "base_rate": 0.08,
-          "level_multiplier": 1.1,
-          "premium": 5000,
-          "policy_year": 2
-        },
-        "total_commission": 440.0
-      },
-      {
-        "policy_id": "POL000302",
-        "product_name": "金色年华年金险",
-        "product_type": "annuity",
-        "premium": 5000,
-        "fyc": 0.0,
-        "ryc": 275.0,
+        "ryc": 480.0,
         "policy_year": 3,
         "fyc_detail": {
           "fyc": 0.0,
@@ -185,65 +67,81 @@
           "reason": "非首年保单"
         },
         "ryc_detail": {
-          "ryc": 275.0,
+          "ryc": 480.0,
           "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 5000,
+          "level_multiplier": 1.2,
+          "premium": 8000,
           "policy_year": 3
         },
-        "total_commission": 275.0
+        "total_commission": 480.0
       },
       {
-        "policy_id": "POL000303",
+        "policy_id": "POL000271",
         "product_name": "守护健康险",
         "product_type": "health",
-        "premium": 2000,
+        "premium": 5000,
         "fyc": 0.0,
-        "ryc": 110.0,
-        "policy_year": 3,
+        "ryc": 0.0,
+        "policy_year": 1,
         "fyc_detail": {
           "fyc": 0.0,
-          "policy_year": 3,
-          "reason": "非首年保单"
+          "policy_year": 1,
+          "reason": "FYC已发放"
         },
         "ryc_detail": {
-          "ryc": 110.0,
-          "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 2000,
-          "policy_year": 3
+          "ryc": 0.0,
+          "policy_year": 1,
+          "reason": "首年无续期佣金"
         },
-        "total_commission": 110.0
+        "total_commission": 0.0
       },
       {
-        "policy_id": "POL000304",
+        "policy_id": "POL000272",
+        "product_name": "守护健康险",
+        "product_type": "health",
+        "premium": 5000,
+        "fyc": 0.0,
+        "ryc": 0.0,
+        "policy_year": 1,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 1,
+          "reason": "FYC已发放"
+        },
+        "ryc_detail": {
+          "ryc": 0.0,
+          "policy_year": 1,
+          "reason": "首年无续期佣金"
+        },
+        "total_commission": 0.0
+      },
+      {
+        "policy_id": "POL000276",
+        "product_name": "全年综合意外险",
+        "product_type": "accident",
+        "premium": 300,
+        "fyc": 0.0,
+        "ryc": 0.0,
+        "policy_year": 1,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 1,
+          "reason": "FYC已发放"
+        },
+        "ryc_detail": {
+          "ryc": 0.0,
+          "policy_year": 1,
+          "reason": "首年无续期佣金"
+        },
+        "total_commission": 0.0
+      },
+      {
+        "policy_id": "POL000277",
         "product_name": "幸福终身寿险",
         "product_type": "life",
         "premium": 8000,
         "fyc": 0.0,
-        "ryc": 440.0,
-        "policy_year": 4,
-        "fyc_detail": {
-          "fyc": 0.0,
-          "policy_year": 4,
-          "reason": "非首年保单"
-        },
-        "ryc_detail": {
-          "ryc": 440.0,
-          "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 8000,
-          "policy_year": 4
-        },
-        "total_commission": 440.0
-      },
-      {
-        "policy_id": "POL000305",
-        "product_name": "安心百万医疗险",
-        "product_type": "health",
-        "premium": 8000,
-        "fyc": 0.0,
-        "ryc": 704.0,
+        "ryc": 768.0,
         "policy_year": 2,
         "fyc_detail": {
           "fyc": 0.0,
@@ -251,21 +149,65 @@
           "reason": "非首年保单"
         },
         "ryc_detail": {
-          "ryc": 704.0,
+          "ryc": 768.0,
           "base_rate": 0.08,
-          "level_multiplier": 1.1,
+          "level_multiplier": 1.2,
           "premium": 8000,
           "policy_year": 2
         },
-        "total_commission": 704.0
+        "total_commission": 768.0
       },
       {
-        "policy_id": "POL000306",
-        "product_name": "安心意外险",
-        "product_type": "accident",
-        "premium": 1000,
+        "policy_id": "POL000278",
+        "product_name": "幸福终身寿险",
+        "product_type": "life",
+        "premium": 10000,
         "fyc": 0.0,
-        "ryc": 55.0,
+        "ryc": 960.0,
+        "policy_year": 2,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 2,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 960.0,
+          "base_rate": 0.08,
+          "level_multiplier": 1.2,
+          "premium": 10000,
+          "policy_year": 2
+        },
+        "total_commission": 960.0
+      },
+      {
+        "policy_id": "POL000279",
+        "product_name": "守护健康险",
+        "product_type": "health",
+        "premium": 8000,
+        "fyc": 0.0,
+        "ryc": 480.0,
+        "policy_year": 3,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 3,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 480.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 8000,
+          "policy_year": 3
+        },
+        "total_commission": 480.0
+      },
+      {
+        "policy_id": "POL000280",
+        "product_name": "祥瑞定期寿险",
+        "product_type": "life",
+        "premium": 10000,
+        "fyc": 0.0,
+        "ryc": 600.0,
         "policy_year": 5,
         "fyc_detail": {
           "fyc": 0.0,
@@ -273,21 +215,21 @@
           "reason": "非首年保单"
         },
         "ryc_detail": {
-          "ryc": 55.0,
+          "ryc": 600.0,
           "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 1000,
+          "level_multiplier": 1.2,
+          "premium": 10000,
           "policy_year": 5
         },
-        "total_commission": 55.0
+        "total_commission": 600.0
       },
       {
-        "policy_id": "POL000307",
-        "product_name": "祥瑞定期寿险",
-        "product_type": "life",
-        "premium": 5000,
+        "policy_id": "POL000281",
+        "product_name": "安心百万医疗险",
+        "product_type": "health",
+        "premium": 3000,
         "fyc": 0.0,
-        "ryc": 275.0,
+        "ryc": 180.0,
         "policy_year": 4,
         "fyc_detail": {
           "fyc": 0.0,
@@ -295,67 +237,107 @@
           "reason": "非首年保单"
         },
         "ryc_detail": {
-          "ryc": 275.0,
+          "ryc": 180.0,
           "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 5000,
+          "level_multiplier": 1.2,
+          "premium": 3000,
           "policy_year": 4
         },
-        "total_commission": 275.0
+        "total_commission": 180.0
       },
       {
-        "policy_id": "POL000308",
-        "product_name": "祥瑞定期寿险",
-        "product_type": "life",
-        "premium": 3000,
+        "policy_id": "POL000282",
+        "product_name": "守护健康险",
+        "product_type": "health",
+        "premium": 5000,
         "fyc": 0.0,
-        "ryc": 165.0,
-        "policy_year": 5,
+        "ryc": 300.0,
+        "policy_year": 3,
         "fyc_detail": {
           "fyc": 0.0,
-          "policy_year": 5,
+          "policy_year": 3,
           "reason": "非首年保单"
         },
         "ryc_detail": {
-          "ryc": 165.0,
+          "ryc": 300.0,
           "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 3000,
-          "policy_year": 5
+          "level_multiplier": 1.2,
+          "premium": 5000,
+          "policy_year": 3
         },
-        "total_commission": 165.0
+        "total_commission": 300.0
       },
       {
-        "policy_id": "POL000309",
-        "product_name": "安心意外险",
-        "product_type": "accident",
-        "premium": 100,
-        "fyc": 23.0,
+        "policy_id": "POL000283",
+        "product_name": "锦绣前程教育金",
+        "product_type": "annuity",
+        "premium": 50000,
+        "fyc": 0.0,
+        "ryc": 3000.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 3000.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 50000,
+          "policy_year": 4
+        },
+        "total_commission": 3000.0
+      },
+      {
+        "policy_id": "POL000284",
+        "product_name": "守护健康险",
+        "product_type": "health",
+        "premium": 8000,
+        "fyc": 0.0,
+        "ryc": 480.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 480.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 8000,
+          "policy_year": 4
+        },
+        "total_commission": 480.0
+      },
+      {
+        "policy_id": "POL000285",
+        "product_name": "锦绣前程教育金",
+        "product_type": "annuity",
+        "premium": 20000,
+        "fyc": 0.0,
         "ryc": 0.0,
         "policy_year": 1,
         "fyc_detail": {
-          "fyc": 23.0,
-          "base_rate": 0.2,
-          "level_multiplier": 1.15,
-          "premium": 100,
+          "fyc": 0.0,
           "policy_year": 1,
-          "product_type": "accident",
-          "product_name": "意外险"
+          "reason": "FYC已发放"
         },
         "ryc_detail": {
           "ryc": 0.0,
           "policy_year": 1,
           "reason": "首年无续期佣金"
         },
-        "total_commission": 23.0
+        "total_commission": 0.0
       },
       {
-        "policy_id": "POL000310",
-        "product_name": "康健重疾险",
-        "product_type": "health",
-        "premium": 10000,
+        "policy_id": "POL000286",
+        "product_name": "畅行无忧险",
+        "product_type": "accident",
+        "premium": 500,
         "fyc": 0.0,
-        "ryc": 550.0,
+        "ryc": 30.0,
         "policy_year": 4,
         "fyc_detail": {
           "fyc": 0.0,
@@ -363,44 +345,155 @@
           "reason": "非首年保单"
         },
         "ryc_detail": {
-          "ryc": 550.0,
+          "ryc": 30.0,
           "base_rate": 0.05,
-          "level_multiplier": 1.1,
-          "premium": 10000,
+          "level_multiplier": 1.2,
+          "premium": 500,
           "policy_year": 4
         },
-        "total_commission": 550.0
+        "total_commission": 30.0
+      },
+      {
+        "policy_id": "POL000289",
+        "product_name": "金色年华年金险",
+        "product_type": "annuity",
+        "premium": 5000,
+        "fyc": 0.0,
+        "ryc": 300.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 300.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 5000,
+          "policy_year": 4
+        },
+        "total_commission": 300.0
+      },
+      {
+        "policy_id": "POL000290",
+        "product_name": "安心百万医疗险",
+        "product_type": "health",
+        "premium": 2000,
+        "fyc": 0.0,
+        "ryc": 192.0,
+        "policy_year": 2,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 2,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 192.0,
+          "base_rate": 0.08,
+          "level_multiplier": 1.2,
+          "premium": 2000,
+          "policy_year": 2
+        },
+        "total_commission": 192.0
+      },
+      {
+        "policy_id": "POL000291",
+        "product_name": "康健重疾险",
+        "product_type": "health",
+        "premium": 2000,
+        "fyc": 0.0,
+        "ryc": 120.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 120.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 2000,
+          "policy_year": 4
+        },
+        "total_commission": 120.0
+      },
+      {
+        "policy_id": "POL000292",
+        "product_name": "金色年华年金险",
+        "product_type": "annuity",
+        "premium": 10000,
+        "fyc": 0.0,
+        "ryc": 960.0,
+        "policy_year": 2,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 2,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 960.0,
+          "base_rate": 0.08,
+          "level_multiplier": 1.2,
+          "premium": 10000,
+          "policy_year": 2
+        },
+        "total_commission": 960.0
+      },
+      {
+        "policy_id": "POL000293",
+        "product_name": "安心百万医疗险",
+        "product_type": "health",
+        "premium": 10000,
+        "fyc": 0.0,
+        "ryc": 960.0,
+        "policy_year": 2,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 2,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 960.0,
+          "base_rate": 0.08,
+          "level_multiplier": 1.2,
+          "premium": 10000,
+          "policy_year": 2
+        },
+        "total_commission": 960.0
       }
     ],
-    "total_fyc": 15088.0,
-    "total_ryc": 5792.6,
-    "total_base_commission": 20880.6,
-    "month_fyp": 39100.0,
-    "policy_count": 16
+    "total_fyc": 0.0,
+    "total_ryc": 9990.0,
+    "total_base_commission": 9990.0,
+    "month_fyp": 40300.0,
+    "policy_count": 21
   },
   "bonuses": {
     "performance_bonus": {
-      "annual_fyp": 39100.0,
-      "rate": 0.0,
-      "bonus": 0.0,
+      "annual_fyp": 120900.0,
+      "rate": 0.08,
+      "bonus": 9672.0,
       "type": "performance"
     },
     "management_allowance": {
       "allowance": 0.0,
       "team_size": 0,
-      "rate": 0.0,
-      "reason": "非管理职级"
+      "rate": 0.02,
+      "team_total_commission": 0,
+      "type": "management"
     },
     "promotion_bonus": {
       "bonus": 0.0,
       "promoted": false,
-      "next_level": "supervisor",
-      "threshold": 300000,
-      "annual_fyp": 39100.0,
+      "next_level": "senior_supervisor",
+      "threshold": 800000,
+      "annual_fyp": 120900.0,
       "type": "promotion"
     },
     "quarterly_contest_bonus": 0.0,
-    "total_bonus": 0.0
+    "total_bonus": 9672.0
   },
   "deductions": {
     "surrender_recovery": 0,
@@ -408,22 +501,29 @@
     "complaint_fines": 0.0,
     "complaint_details": [],
     "complaint_count": 0,
-    "violation_fines": 5000.0,
+    "violation_fines": 10000.0,
     "violation_details": [
       {
-        "policy_id": "POL000301",
-        "date": "2026-05-21",
+        "policy_id": "POL000280",
+        "date": "2026-05-12",
+        "fine_amount": 5000,
+        "reason": "违规销售行为",
+        "type": "violation"
+      },
+      {
+        "policy_id": "POL000293",
+        "date": "2026-05-14",
         "fine_amount": 5000,
         "reason": "违规销售行为",
         "type": "violation"
       }
     ],
-    "violation_count": 1,
-    "total_deductions": 5000.0
+    "violation_count": 2,
+    "total_deductions": 10000.0
   },
-  "gross_commission": 20880.6,
-  "total_deductions": 5000.0,
-  "net_commission": 15880.6,
-  "annual_fyp": 39100.0,
-  "cumulative_fyp": 39100.0
+  "gross_commission": 19662.0,
+  "total_deductions": 10000.0,
+  "net_commission": 9662.0,
+  "annual_fyp": 120900.0,
+  "cumulative_fyp": 120900.0
 }
