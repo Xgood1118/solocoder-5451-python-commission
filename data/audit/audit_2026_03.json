@@ -1,0 +1,82 @@
+[
+  {
+    "timestamp": "2026-06-10T12:11:26.537291",
+    "type": "level_change",
+    "agent_id": "AGT0006",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-10T12:11:26.538302",
+    "type": "level_change",
+    "agent_id": "AGT0015",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-10T12:11:26.539299",
+    "type": "level_change",
+    "agent_id": "AGT0021",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-10T12:11:26.541301",
+    "type": "level_change",
+    "agent_id": "AGT0029",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-10T12:11:30.123606",
+    "type": "level_change",
+    "agent_id": "AGT0009",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "probation",
+    "new_level": "formal"
+  },
+  {
+    "timestamp": "2026-06-10T12:11:30.123606",
+    "type": "level_change",
+    "agent_id": "AGT0011",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "formal",
+    "new_level": "senior"
+  },
+  {
+    "timestamp": "2026-06-10T12:11:30.125622",
+    "type": "level_change",
+    "agent_id": "AGT0043",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "senior",
+    "new_level": "supervisor"
+  },
+  {
+    "timestamp": "2026-06-10T12:11:30.126622",
+    "type": "level_change",
+    "agent_id": "AGT0048",
+    "amount": 0.0,
+    "reason": "年度FYP达标晋升",
+    "operator": "system",
+    "old_level": "probation",
+    "new_level": "formal"
+  }
+]

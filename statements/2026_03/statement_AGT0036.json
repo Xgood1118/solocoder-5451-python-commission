@@ -1,0 +1,192 @@
+{
+  "agent_id": "AGT0036",
+  "agent_name": "高明",
+  "level": "supervisor",
+  "level_name": "主管",
+  "year": 2026,
+  "month": 3,
+  "commission": {
+    "agent_id": "AGT0036",
+    "agent_name": "高明",
+    "level": "supervisor",
+    "level_name": "主管",
+    "policy_commissions": [
+      {
+        "policy_id": "POL000578",
+        "product_name": "爱家守护寿险",
+        "product_type": "life",
+        "premium": 5000,
+        "fyc": 0.0,
+        "ryc": 480.0,
+        "policy_year": 2,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 2,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 480.0,
+          "base_rate": 0.08,
+          "level_multiplier": 1.2,
+          "premium": 5000,
+          "policy_year": 2
+        },
+        "total_commission": 480.0
+      },
+      {
+        "policy_id": "POL000579",
+        "product_name": "锦绣前程教育金",
+        "product_type": "annuity",
+        "premium": 50000,
+        "fyc": 0.0,
+        "ryc": 3000.0,
+        "policy_year": 3,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 3,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 3000.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 50000,
+          "policy_year": 3
+        },
+        "total_commission": 3000.0
+      },
+      {
+        "policy_id": "POL000581",
+        "product_name": "守护健康险",
+        "product_type": "health",
+        "premium": 3000,
+        "fyc": 0.0,
+        "ryc": 180.0,
+        "policy_year": 5,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 5,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 180.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 3000,
+          "policy_year": 5
+        },
+        "total_commission": 180.0
+      },
+      {
+        "policy_id": "POL000582",
+        "product_name": "畅行无忧险",
+        "product_type": "accident",
+        "premium": 1000,
+        "fyc": 0.0,
+        "ryc": 96.0,
+        "policy_year": 2,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 2,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 96.0,
+          "base_rate": 0.08,
+          "level_multiplier": 1.2,
+          "premium": 1000,
+          "policy_year": 2
+        },
+        "total_commission": 96.0
+      },
+      {
+        "policy_id": "POL000584",
+        "product_name": "康健重疾险",
+        "product_type": "health",
+        "premium": 10000,
+        "fyc": 0.0,
+        "ryc": 600.0,
+        "policy_year": 5,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 5,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 600.0,
+          "base_rate": 0.05,
+          "level_multiplier": 1.2,
+          "premium": 10000,
+          "policy_year": 5
+        },
+        "total_commission": 600.0
+      },
+      {
+        "policy_id": "POL000585",
+        "product_name": "爱家守护寿险",
+        "product_type": "life",
+        "premium": 8000,
+        "fyc": 0.0,
+        "ryc": 0.0,
+        "policy_year": 1,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 1,
+          "reason": "FYC已发放"
+        },
+        "ryc_detail": {
+          "ryc": 0.0,
+          "policy_year": 1,
+          "reason": "首年无续期佣金"
+        },
+        "total_commission": 0.0
+      }
+    ],
+    "total_fyc": 0.0,
+    "total_ryc": 4356.0,
+    "total_base_commission": 4356.0,
+    "month_fyp": 8000.0,
+    "policy_count": 6
+  },
+  "bonuses": {
+    "performance_bonus": {
+      "annual_fyp": 24000.0,
+      "rate": 0.0,
+      "bonus": 0.0,
+      "type": "performance"
+    },
+    "management_allowance": {
+      "allowance": 403.26,
+      "team_size": 2,
+      "rate": 0.02,
+      "team_total_commission": 20163.2,
+      "type": "management"
+    },
+    "promotion_bonus": {
+      "bonus": 0.0,
+      "promoted": false,
+      "next_level": "senior_supervisor",
+      "threshold": 800000,
+      "annual_fyp": 24000.0,
+      "type": "promotion"
+    },
+    "quarterly_contest_bonus": 0.0,
+    "total_bonus": 403.26
+  },
+  "deductions": {
+    "surrender_recovery": 0,
+    "surrender_details": [],
+    "complaint_fines": 0.0,
+    "complaint_details": [],
+    "complaint_count": 0,
+    "violation_fines": 0.0,
+    "violation_details": [],
+    "violation_count": 0,
+    "total_deductions": 0.0
+  },
+  "gross_commission": 4759.26,
+  "total_deductions": 0.0,
+  "net_commission": 4759.26,
+  "annual_fyp": 24000.0,
+  "cumulative_fyp": 24000.0
+}

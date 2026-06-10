@@ -1,0 +1,169 @@
+{
+  "agent_id": "AGT0023",
+  "agent_name": "徐芳",
+  "level": "probation",
+  "level_name": "试用",
+  "year": 2026,
+  "month": 3,
+  "commission": {
+    "agent_id": "AGT0023",
+    "agent_name": "徐芳",
+    "level": "probation",
+    "level_name": "试用",
+    "policy_commissions": [
+      {
+        "policy_id": "POL000367",
+        "product_name": "锦绣前程教育金",
+        "product_type": "annuity",
+        "premium": 30000,
+        "fyc": 0.0,
+        "ryc": 1200.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 1200.0,
+          "base_rate": 0.05,
+          "level_multiplier": 0.8,
+          "premium": 30000,
+          "policy_year": 4
+        },
+        "total_commission": 1200.0
+      },
+      {
+        "policy_id": "POL000368",
+        "product_name": "守护健康险",
+        "product_type": "health",
+        "premium": 5000,
+        "fyc": 0.0,
+        "ryc": 320.0,
+        "policy_year": 2,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 2,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 320.0,
+          "base_rate": 0.08,
+          "level_multiplier": 0.8,
+          "premium": 5000,
+          "policy_year": 2
+        },
+        "total_commission": 320.0
+      },
+      {
+        "policy_id": "POL000369",
+        "product_name": "爱家守护寿险",
+        "product_type": "life",
+        "premium": 8000,
+        "fyc": 0.0,
+        "ryc": 0.0,
+        "policy_year": 1,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 1,
+          "reason": "FYC已发放"
+        },
+        "ryc_detail": {
+          "ryc": 0.0,
+          "policy_year": 1,
+          "reason": "首年无续期佣金"
+        },
+        "total_commission": 0.0
+      },
+      {
+        "policy_id": "POL000370",
+        "product_name": "锦绣前程教育金",
+        "product_type": "annuity",
+        "premium": 30000,
+        "fyc": 0.0,
+        "ryc": 1200.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 1200.0,
+          "base_rate": 0.05,
+          "level_multiplier": 0.8,
+          "premium": 30000,
+          "policy_year": 4
+        },
+        "total_commission": 1200.0
+      },
+      {
+        "policy_id": "POL000371",
+        "product_name": "爱家守护寿险",
+        "product_type": "life",
+        "premium": 20000,
+        "fyc": 0.0,
+        "ryc": 800.0,
+        "policy_year": 4,
+        "fyc_detail": {
+          "fyc": 0.0,
+          "policy_year": 4,
+          "reason": "非首年保单"
+        },
+        "ryc_detail": {
+          "ryc": 800.0,
+          "base_rate": 0.05,
+          "level_multiplier": 0.8,
+          "premium": 20000,
+          "policy_year": 4
+        },
+        "total_commission": 800.0
+      }
+    ],
+    "total_fyc": 0.0,
+    "total_ryc": 3520.0,
+    "total_base_commission": 3520.0,
+    "month_fyp": 8000.0,
+    "policy_count": 5
+  },
+  "bonuses": {
+    "performance_bonus": {
+      "annual_fyp": 24000.0,
+      "rate": 0.0,
+      "bonus": 0.0,
+      "type": "performance"
+    },
+    "management_allowance": {
+      "allowance": 0.0,
+      "team_size": 0,
+      "rate": 0.0,
+      "reason": "非管理职级"
+    },
+    "promotion_bonus": {
+      "bonus": 0.0,
+      "promoted": false,
+      "next_level": "formal",
+      "threshold": 30000,
+      "annual_fyp": 24000.0,
+      "type": "promotion"
+    },
+    "quarterly_contest_bonus": 0.0,
+    "total_bonus": 0.0
+  },
+  "deductions": {
+    "surrender_recovery": 0,
+    "surrender_details": [],
+    "complaint_fines": 0.0,
+    "complaint_details": [],
+    "complaint_count": 0,
+    "violation_fines": 0.0,
+    "violation_details": [],
+    "violation_count": 0,
+    "total_deductions": 0.0
+  },
+  "gross_commission": 3520.0,
+  "total_deductions": 0.0,
+  "net_commission": 3520.0,
+  "annual_fyp": 24000.0,
+  "cumulative_fyp": 24000.0
+}
