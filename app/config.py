@@ -2,7 +2,15 @@ import os
 from dotenv import load_dotenv
 from datetime import date
 
-load_dotenv()
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+load_dotenv(os.path.join(BASE_DIR, '.env'))
+
+
+def _resolve_path(path_value: str) -> str:
+    if os.path.isabs(path_value):
+        return path_value
+    return os.path.abspath(os.path.join(BASE_DIR, path_value))
 
 
 class Settings:
@@ -15,8 +23,8 @@ class Settings:
     SMTP_PASSWORD = os.getenv('SMTP_PASSWORD', '')
     SMTP_FROM = os.getenv('SMTP_FROM', 'noreply@insurance.com')
 
-    STATEMENTS_DIR = os.getenv('STATEMENTS_DIR', 'statements')
-    DATA_DIR = os.getenv('DATA_DIR', 'data')
+    STATEMENTS_DIR = _resolve_path(os.getenv('STATEMENTS_DIR', 'statements'))
+    DATA_DIR = _resolve_path(os.getenv('DATA_DIR', 'data'))
 
     DEFAULT_COMPUTE_MONTH = None
 
